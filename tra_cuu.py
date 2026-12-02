@@ -6,9 +6,9 @@ def find_order(orders, code):
     # Đơn "Đã hủy" coi như không có. Không tìm thấy thì trả về (None, số đơn đã xét).
     checked = 0
     for i, order in enumerate(orders):
+        checked += 1  # <-- Dời dòng này từ sau continue lên ngay đầu vòng for
         if order["status"] == "Đã hủy":
             continue
-        checked += 1
 
         if order["code"] == code:
             return i, checked
